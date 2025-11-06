@@ -1,0 +1,63 @@
+create database dp; 
+use dp;
+
+
+   CREATE TABLE dol(
+    id	INTEGER primary key auto_increment,
+	dol	TEXT NOT NULL
+);
+
+CREATE TABLE users (
+	id_users	INTEGER primary key auto_increment,
+    fio varchar(50),
+    phone varchar(25),
+	login varchar (25) NOT NULL UNIQUE,
+	password 	varchar(25) NOT NULL,
+	dol	INTEGER DEFAULT 2,
+	FOREIGN KEY(dol) REFERENCES dol(id)
+); 
+
+create table zav (
+	id_zav int primary key auto_increment,
+    masterID int,
+    clientID int,
+    startDate datetime,
+    orgTechType varchar(25),
+    problemDescryption varchar(25),
+    requestStatus varchar(25),
+    completionDate varchar(25),
+    repairParts varchar(25) null,
+    foreign key (masterID) references dol(id)
+);
+
+create table comments(
+	id_comm int primary key auto_increment,
+	message varchar(25),
+	masterID int, 
+    requestID int,
+    -- foreign key (masterID) references 
+	foreign key (requestID) references zav(id_zav)
+
+)    
+
+insert into dol(dol) values 
+('Менеджер'),
+('Мастер'),
+('Оператор'),
+('Заказчик');
+
+
+
+INSERT INTO users (fio, phone, login, password, dol) VALUES
+('Носов Иван Михайлович', '89210563128', 'login1', 'pass1', 1),  -- Менеджер
+('Ильин Александр Андреевич', '89535078985', 'login2', 'pass2', 2), -- Мастер
+('Никифоров Иван Дмитриевич', '89210673849', 'login3', 'pass3', 2), -- Мастер
+('Елисеев Артём Леонидович', '89990563748', 'login4', 'pass4', 3), -- Оператор
+('Титов Сергей Кириллович', '89994563847', 'login5', 'pass5', 3), -- Оператор
+('Григорьев Семён Викторович', '89219567849', 'login11', 'pass11', 4), -- Заказчик
+('Сорокин Дмитрий Ильич', '89219567841', 'login12', 'pass12', 4), -- Заказчик
+('Белоусов Егор Ярославович', '89219567842', 'login13', 'pass13', 4), -- Заказчик
+('Суслов Михаил Александрович', '89219567843', 'login14', 'pass14', 4), -- Заказчик
+('Васильев Вячеслав Александрович', '89219567844', 'login15', 'pass15', 2); -- Мастер
+
+
